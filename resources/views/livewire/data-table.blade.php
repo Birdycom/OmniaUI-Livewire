@@ -74,9 +74,9 @@
                                             $tone = $action['tone'] ?? (empty($action['destructive']) ? 'primary' : 'destructive');
                                         @endphp
                                         @if (! empty($action['href']))
-                                            <a class="oc-btn oc-btn--soft-{{ $tone }} oc-btn--icon oc-btn--sm" href="{{ $action['href'] }}" aria-label="{{ $action['label'] }}" title="{{ $action['label'] }}"><iconify-icon icon="{{ $action['icon'] }}" aria-hidden="true"></iconify-icon></a>
+                                            <a class="oc-btn oc-btn--soft-{{ $tone }} oc-btn--icon oc-btn--sm oc-tooltip" href="{{ $action['href'] }}" aria-label="{{ $action['label'] }}" data-tooltip="{{ $action['label'] }}"><iconify-icon icon="{{ $action['icon'] }}" aria-hidden="true"></iconify-icon></a>
                                         @else
-                                            <button class="oc-btn oc-btn--soft-{{ $tone }} oc-btn--icon oc-btn--sm" type="button" wire:click="{{ $action['wire'] ?? '' }}" aria-label="{{ $action['label'] }}" title="{{ $action['label'] }}"><iconify-icon icon="{{ $action['icon'] }}" aria-hidden="true"></iconify-icon></button>
+                                            <button class="oc-btn oc-btn--soft-{{ $tone }} oc-btn--icon oc-btn--sm oc-tooltip" type="button" wire:click="{{ $action['wire'] ?? '' }}" aria-label="{{ $action['label'] }}" data-tooltip="{{ $action['label'] }}"><iconify-icon icon="{{ $action['icon'] }}" aria-hidden="true"></iconify-icon></button>
                                         @endif
                                     @elseif (! empty($action['href']))
                                         <a @class(['oc-table-row-action', 'oc-table-row-action--destructive' => ! empty($action['destructive'])]) href="{{ $action['href'] }}">{{ $action['label'] }}</a>

@@ -99,8 +99,8 @@ class DataTableTest extends TestCase
             ->assertSeeHtml('class="oc-table-row-action"')
             ->assertSeeHtml('href="/people/1"')
             ->assertSeeHtml('class="oc-table-row-action oc-table-row-action--destructive"')
-            ->assertSeeHtml('class="oc-btn oc-btn--soft-success oc-btn--icon oc-btn--sm" href="/people/1/view" aria-label="View" title="View"><iconify-icon icon="mdi:eye-outline"')
-            ->assertSeeHtml('class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm" type="button" wire:click="archive(1)" aria-label="Archive"');
+            ->assertSeeHtml('class="oc-btn oc-btn--soft-success oc-btn--icon oc-btn--sm oc-tooltip" href="/people/1/view" aria-label="View" data-tooltip="View"><iconify-icon icon="mdi:eye-outline"')
+            ->assertSeeHtml('class="oc-btn oc-btn--soft-destructive oc-btn--icon oc-btn--sm oc-tooltip" type="button" wire:click="archive(1)" aria-label="Archive"');
     }
 }
 
