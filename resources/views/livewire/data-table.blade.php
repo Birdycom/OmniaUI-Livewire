@@ -1,6 +1,8 @@
 {{-- OmniaCSS data-table block, driven by Omniacss\Livewire\DataTable. Markup/classes follow packages/blocks/blocks/data-table.html.
      0.17.0: trash pills, column chooser (popover, stays open while Livewire morphs) and skeleton rows while a request runs
-     (wire:loading sets aria-busy on the section; the CSS swaps the rows for the skeleton body). --}}
+     (wire:loading sets aria-busy on the section; the CSS swaps the rows for the skeleton body).
+     0.18.1: a row action href goes through Href::safe (no javascript:, vbscript: or data:); an action without a safe href is the
+     button (wire:click). --}}
 <section class="oc-card oc-block-datatable" wire:loading.delay.attr="aria-busy">
     @if ($title || $description)
         <header class="oc-block-datatable-head">
@@ -69,17 +71,21 @@
                             @endforeach
                             <td class="oc-table-actions">
                                 @foreach ($rowActions[$index] ?? [] as $action)
+                                    @continue (! is_array($action))
+                                    @php
+                                        $ocActionHref = \Omniacss\Laravel\Href::safe($action['href'] ?? null);
+                                    @endphp
                                     @if (! empty($action['icon']))
                                         @php
                                             $tone = $action['tone'] ?? (empty($action['destructive']) ? 'primary' : 'destructive');
                                         @endphp
-                                        @if (! empty($action['href']))
-                                            <a class="oc-btn oc-btn--soft-{{ $tone }} oc-btn--icon oc-btn--sm oc-tooltip" href="{{ $action['href'] }}" aria-label="{{ $action['label'] }}" data-tooltip="{{ $action['label'] }}"><iconify-icon icon="{{ $action['icon'] }}" aria-hidden="true"></iconify-icon></a>
+                                        @if ($ocActionHref !== null)
+                                            <a class="oc-btn oc-btn--soft-{{ $tone }} oc-btn--icon oc-btn--sm oc-tooltip" href="{{ $ocActionHref }}" aria-label="{{ $action['label'] }}" data-tooltip="{{ $action['label'] }}"><iconify-icon icon="{{ $action['icon'] }}" aria-hidden="true"></iconify-icon></a>
                                         @else
                                             <button class="oc-btn oc-btn--soft-{{ $tone }} oc-btn--icon oc-btn--sm oc-tooltip" type="button" wire:click="{{ $action['wire'] ?? '' }}" aria-label="{{ $action['label'] }}" data-tooltip="{{ $action['label'] }}"><iconify-icon icon="{{ $action['icon'] }}" aria-hidden="true"></iconify-icon></button>
                                         @endif
-                                    @elseif (! empty($action['href']))
-                                        <a @class(['oc-table-row-action', 'oc-table-row-action--destructive' => ! empty($action['destructive'])]) href="{{ $action['href'] }}">{{ $action['label'] }}</a>
+                                    @elseif ($ocActionHref !== null)
+                                        <a @class(['oc-table-row-action', 'oc-table-row-action--destructive' => ! empty($action['destructive'])]) href="{{ $ocActionHref }}">{{ $action['label'] }}</a>
                                     @else
                                         <button @class(['oc-table-row-action', 'oc-table-row-action--destructive' => ! empty($action['destructive'])]) type="button" wire:click="{{ $action['wire'] ?? '' }}">{{ $action['label'] }}</button>
                                     @endif
