@@ -51,6 +51,9 @@ class DocsSnippetsTest extends TestCase
         'blade:blocks/route-steps #1' => 'uses $route from the controller',
         'blade:blocks/step-view #1' => 'uses $step from the controller',
         'blade:blocks/type-picker #1' => 'uses $step from the controller',
+        'blade:blocks/data-table #2' => 'a whole controller route: uses $articles (a paginator), $sort, $dir, $q and the request',
+        // A Livewire tab that reads a model of the app.
+        'livewire:blocks/data-table #1' => 'reads App\Models\Contact, a model of the app',
     ];
 
     protected function setUp(): void
@@ -226,6 +229,8 @@ class DocsSnippetsTest extends TestCase
             'columns' => [['key' => 'sku', 'header' => 'Article ID'], ['key' => 'price', 'header' => 'Price', 'numeric' => true]],
             'rows' => [['key' => 'hinge', 'status' => 'active', 'cells' => ['sku' => 'SET-HINGE-1105', 'price' => '5,15'], 'values' => ['price' => '5.15']]],
             'project' => 1,
+            // blocks/data-table #1: the contacts its controller passes (Contact::orderBy('name')->get([...])).
+            'contacts' => collect([(object) ['id' => 1, 'name' => 'Customer 1', 'email' => 'info@company1.example', 'status' => 'Active', 'balance' => 1250.5]]),
         ]);
 
         $this->assertMatchesRegularExpression('/<[a-z][\w-]*[\s>]/', $html, 'the tab renders markup');
