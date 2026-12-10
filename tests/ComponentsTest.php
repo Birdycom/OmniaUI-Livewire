@@ -116,6 +116,21 @@ class ComponentsTest extends TestCase
         $this->assertSame(1, substr_count($html, "addEventListener('oc-toast'"));
     }
 
+    public function test_toast_stack_sits_in_the_top_layer_and_moves_into_an_open_modal_dialog(): void
+    {
+        $html = $this->render('<x-oc::toast-stack />');
+
+        // 0.19.0: a popover above an open modal dialog is still inert, so the stack moves into that dialog.
+        $this->assertStringContainsString('popover="manual"', $html);
+        $this->assertStringContainsString("querySelectorAll('dialog:modal')", $html);
+        $this->assertStringContainsString('dialog.append(stack)', $html);
+        $this->assertStringContainsString('stack.showPopover()', $html);
+        // Rescan 0.19.0: the dialog opened last is on top (not the last one in the page), and every dialog that opens or
+        // closes places the stack again (behaviour: packages/ui/test/v0190-toast-modal-order.test.mjs).
+        $this->assertStringContainsString("attributeFilter: ['open']", $html);
+        $this->assertStringContainsString('open.sort((a, b) => opened.indexOf(a) - opened.indexOf(b))', $html);
+    }
+
     public function test_base_laravel_components_stay_available(): void
     {
         $this->assertStringContainsString('class="oc-btn oc-btn--outline"', $this->render('<x-oc::button variant="outline">Go</x-oc::button>'));
